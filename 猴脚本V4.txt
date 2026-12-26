@@ -1,0 +1,494 @@
+loadstring(game:HttpGet("https://pastebin.com/raw/49gcyyyi"))()
+
+交流群:728795447 制作同款脚本加这个群
+
+源码
+
+local P=game:GetService("Players")local U=game:GetService("UserInputService")local R=game:GetService("RunService")local T=game:GetService("TweenService")local H=game:GetService("HttpService")local L=game:GetService("Lighting")
+local lp=P.LocalPlayer local pg=lp:WaitForChild("PlayerGui",10)local C=workspace.CurrentCamera
+local function cl(v,a,b)if v<a then return a end if v>b then return b end return v end
+local function gp()if type(gethui)=="function"then local o,h=pcall(gethui)if o and h then return h end end return pg end
+local function clr(c)if c then pcall(function()for _,v in ipairs(c:GetChildren())do if v.Name=="MonkeyScriptGUI"then v:Destroy()end end end)end end
+clr(pg)pcall(function()clr(game:GetService("CoreGui"))end)if type(gethui)=="function"then pcall(function()clr(gethui())end)end
+local CF="MonkeyScript_Config.json"local HF=(typeof(writefile)=="function")and(typeof(readfile)=="function")and(typeof(isfile)=="function")
+local DE={jumpPower=50,walkSpeed=16,gravity=196.2,flySpeed=50,carSpeed=100,autoload=false}local GC={}for k,v in pairs(DE)do GC[k]=v end
+local function LF()if not HF or not isfile(CF)then return nil end local o,c=pcall(function()return readfile(CF)end)if not o or not c then return nil end local o2,d=pcall(function()return H:JSONDecode(c)end)if not o2 or type(d)~="table"then return nil end return d end
+local function SF()if not HF then return false end return pcall(function()writefile(CF,H:JSONEncode(GC))end)end
+local function RST()for k,v in pairs(DE)do GC[k]=v end end
+do local s=LF()if s then if type(s.autoload)=="boolean"then GC.autoload=s.autoload end if GC.autoload then for k,v in pairs(s)do if k~="autoload"and DE[k]~=nil and type(v)==type(DE[k])then GC[k]=v end end end end end
+
+local Th={Bg=Color3.fromRGB(15,15,22),BgD=Color3.fromRGB(10,10,16),Cap=Color3.fromRGB(14,14,22),Side=Color3.fromRGB(19,19,28),Cnt=Color3.fromRGB(21,21,32),Card=Color3.fromRGB(32,32,48),Ac=Color3.fromRGB(155,135,255),Stk=Color3.fromRGB(220,220,245),Tx=Color3.fromRGB(245,245,255),TxD=Color3.fromRGB(180,180,205),Trk=Color3.fromRGB(58,58,80),TOf=Color3.fromRGB(62,62,88),Cl=Color3.fromRGB(240,80,100),Sel=Color3.fromRGB(70,58,115)}
+
+local gui=Instance.new("ScreenGui")gui.Name="MonkeyScriptGUI"gui.ResetOnSpawn=false gui.ZIndexBehavior=Enum.ZIndexBehavior.Sibling gui.IgnoreGuiInset=true gui.DisplayOrder=999 gui.Parent=gp()
+
+local cap=Instance.new("Frame")cap.Size=UDim2.new(0,210,0,52)cap.Position=UDim2.new(.5,-105,0,22)cap.BackgroundColor3=Th.Cap cap.BorderSizePixel=0 cap.ZIndex=200 cap.Parent=gui Instance.new("UICorner",cap).CornerRadius=UDim.new(1,0)
+local capS=Instance.new("UIStroke",cap)capS.Color=Th.Stk capS.Thickness=1.5 capS.Transparency=.25
+local dA=Instance.new("TextButton")dA.Size=UDim2.new(0,70,1,0)dA.BackgroundTransparency=1 dA.Text="移动"dA.TextColor3=Color3.fromRGB(200,200,220)dA.Font=Enum.Font.GothamMedium dA.TextSize=15 dA.AutoButtonColor=false dA.Active=true dA.Parent=cap Instance.new("UICorner",dA).CornerRadius=UDim.new(1,0)
+local dv1=Instance.new("Frame")dv1.Size=UDim2.new(0,1,0,28)dv1.Position=UDim2.new(0,70,.5,-14)dv1.BackgroundColor3=Color3.fromRGB(85,85,120)dv1.BorderSizePixel=0 dv1.ZIndex=2 dv1.Parent=cap
+local oB=Instance.new("TextButton")oB.Size=UDim2.new(1,-70,1,0)oB.Position=UDim2.new(0,70,0,0)oB.BackgroundTransparency=1 oB.Text="猴脚本"oB.TextColor3=Th.Tx oB.Font=Enum.Font.GothamBold oB.TextSize=18 oB.AutoButtonColor=false oB.Active=true oB.Parent=cap Instance.new("UICorner",oB).CornerRadius=UDim.new(1,0)
+
+local mn=Instance.new("Frame")mn.Size=UDim2.new(0,560,0,380)mn.Position=UDim2.new(.5,-280,.5,-190)mn.BackgroundColor3=Th.Bg mn.BorderSizePixel=0 mn.Visible=false mn.Active=true mn.Parent=gui Instance.new("UICorner",mn).CornerRadius=UDim.new(0,16)
+local tb=Instance.new("Frame")tb.Size=UDim2.new(1,0,0,50)tb.BackgroundColor3=Th.BgD tb.BorderSizePixel=0 tb.Parent=mn Instance.new("UICorner",tb).CornerRadius=UDim.new(0,16)
+local tcv=Instance.new("Frame")tcv.Size=UDim2.new(1,0,0,12)tcv.Position=UDim2.new(0,0,1,-12)tcv.BackgroundColor3=Th.BgD tcv.BorderSizePixel=0 tcv.ZIndex=0 tcv.Parent=tb
+local tt=Instance.new("TextLabel")tt.Size=UDim2.new(1,-190,1,0)tt.Position=UDim2.new(0,42,0,0)tt.BackgroundTransparency=1 tt.Text="猴脚本"tt.TextColor3=Th.Tx tt.Font=Enum.Font.GothamBold tt.TextSize=16 tt.TextXAlignment=Enum.TextXAlignment.Left tt.Parent=tb
+local mB=Instance.new("TextButton")mB.Size=UDim2.new(0,30,0,30)mB.Position=UDim2.new(1,-78,.5,-15)mB.BackgroundColor3=Th.TOf mB.TextColor3=Th.Tx mB.Text="–"mB.Font=Enum.Font.GothamBold mB.TextSize=18 mB.AutoButtonColor=false mB.ZIndex=20 mB.Active=true mB.Parent=tb Instance.new("UICorner",mB).CornerRadius=UDim.new(1,0)
+local cB=Instance.new("TextButton")cB.Size=UDim2.new(0,30,0,30)cB.Position=UDim2.new(1,-42,.5,-15)cB.BackgroundColor3=Th.Cl cB.TextColor3=Color3.fromRGB(255,255,255)cB.Text="×"cB.Font=Enum.Font.GothamBold cB.TextSize=18 cB.AutoButtonColor=false cB.ZIndex=20 cB.Active=true cB.Parent=tb Instance.new("UICorner",cB).CornerRadius=UDim.new(1,0)
+
+local sb=Instance.new("Frame")sb.Size=UDim2.new(0,145,1,-50)sb.Position=UDim2.new(0,0,0,50)sb.BackgroundColor3=Th.Side sb.BorderSizePixel=0 sb.Parent=mn Instance.new("UICorner",sb).CornerRadius=UDim.new(0,16)
+
+-- ===== 侧栏改成 ScrollingFrame，可以上下滑动 =====
+local sl=Instance.new("ScrollingFrame")
+sl.Size=UDim2.new(1,-20,1,-28)
+sl.Position=UDim2.new(0,10,0,14)
+sl.BackgroundTransparency=1
+sl.BorderSizePixel=0
+sl.ScrollBarThickness=3
+sl.ScrollBarImageColor3=Th.Ac
+sl.ScrollBarImageTransparency=0.3
+sl.CanvasSize=UDim2.new(0,0,0,0)
+sl.AutomaticCanvasSize=Enum.AutomaticSize.Y
+sl.ScrollingEnabled=true
+sl.ScrollingDirection=Enum.ScrollingDirection.Y
+sl.ElasticBehavior=Enum.ElasticBehavior.Never
+sl.Parent=sb
+local sll=Instance.new("UIListLayout",sl)
+sll.Padding=UDim.new(0,6)
+sll.SortOrder=Enum.SortOrder.LayoutOrder
+local slPad=Instance.new("UIPadding",sl)
+slPad.PaddingRight=UDim.new(0,4)
+slPad.PaddingBottom=UDim.new(0,8)
+-- ==================================================
+
+local ct=Instance.new("Frame")ct.Size=UDim2.new(1,-161,1,-70)ct.Position=UDim2.new(0,155,0,62)ct.BackgroundColor3=Th.Cnt ct.BorderSizePixel=0 ct.Parent=mn Instance.new("UICorner",ct).CornerRadius=UDim.new(0,12)
+local cT=Instance.new("TextLabel")cT.Size=UDim2.new(1,-28,0,24)cT.Position=UDim2.new(0,18,0,10)cT.BackgroundTransparency=1 cT.Text="信息功能"cT.TextColor3=Th.Ac cT.Font=Enum.Font.GothamBold cT.TextSize=14 cT.TextXAlignment=Enum.TextXAlignment.Left cT.Parent=ct
+local tl=Instance.new("Frame")tl.Size=UDim2.new(0,28,0,2)tl.Position=UDim2.new(0,18,0,36)tl.BackgroundColor3=Th.Ac tl.BorderSizePixel=0 tl.Parent=ct Instance.new("UICorner",tl).CornerRadius=UDim.new(1,0)
+local function hM()mn.Visible=false cap.Visible=true end
+local function sM()mn.Visible=true cap.Visible=false end
+cB.MouseButton1Click:Connect(hM)mB.MouseButton1Click:Connect(hM)oB.MouseButton1Click:Connect(sM)
+dA.InputBegan:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then local s=i.Position local p=cap.Position local mc,ec mc=U.InputChanged:Connect(function(x)if x.UserInputType==Enum.UserInputType.MouseMovement or x.UserInputType==Enum.UserInputType.Touch then local d=x.Position-s cap.Position=UDim2.new(p.X.Scale,p.X.Offset+d.X,p.Y.Scale,p.Y.Offset+d.Y)end end)ec=U.InputEnded:Connect(function(x)if x.UserInputType==Enum.UserInputType.MouseButton1 or x.UserInputType==Enum.UserInputType.Touch then mc:Disconnect()ec:Disconnect()end end)end end)
+
+local pgs={}local tbs={}
+local function sT(n)for _,p in pairs(pgs)do p.Visible=false end for _,b in pairs(tbs)do b.TextColor3=Th.TxD b.BackgroundTransparency=1 end if pgs[n]then pgs[n].Visible=true end if tbs[n]then tbs[n].TextColor3=Th.Ac tbs[n].BackgroundTransparency=.85 tbs[n].BackgroundColor3=Th.Ac end end
+local function cTb(n)local h=Instance.new("Frame")h.Size=UDim2.new(1,0,0,36)h.BackgroundTransparency=1 h.Parent=sl local b=Instance.new("TextButton")b.Size=UDim2.new(1,0,1,0)b.BackgroundColor3=Th.Ac b.BackgroundTransparency=1 b.TextColor3=Th.TxD b.Text=n b.Font=Enum.Font.GothamMedium b.TextSize=13 b.TextXAlignment=Enum.TextXAlignment.Left b.AutoButtonColor=false b.Parent=h Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)local pd=Instance.new("UIPadding",b)pd.PaddingLeft=UDim.new(0,14)
+local p=Instance.new("ScrollingFrame")p.Size=UDim2.new(1,-20,1,-56)p.Position=UDim2.new(0,10,0,44)p.BackgroundTransparency=1 p.BorderSizePixel=0 p.ScrollBarThickness=3 p.ScrollBarImageColor3=Th.Ac p.CanvasSize=UDim2.new(0,0,0,0)p.AutomaticCanvasSize=Enum.AutomaticSize.Y p.Visible=false p.Parent=ct local ly=Instance.new("UIListLayout",p)ly.Padding=UDim.new(0,6)ly.SortOrder=Enum.SortOrder.LayoutOrder local pd2=Instance.new("UIPadding",p)pd2.PaddingRight=UDim.new(0,6)
+b.MouseButton1Click:Connect(function()sT(n)cT.Text=n.."功能"end)pgs[n]=p tbs[n]=b return p end
+local function cTg(p,t,d,cb)local h=Instance.new("Frame")h.Size=UDim2.new(1,0,0,46)h.BackgroundColor3=Th.Card h.BorderSizePixel=0 h.Parent=p Instance.new("UICorner",h).CornerRadius=UDim.new(0,10)
+local l=Instance.new("TextLabel")l.Size=UDim2.new(1,-90,1,0)l.Position=UDim2.new(0,16,0,0)l.BackgroundTransparency=1 l.Text=t l.TextColor3=Th.Tx l.Font=Enum.Font.GothamMedium l.TextSize=13 l.TextXAlignment=Enum.TextXAlignment.Left l.Parent=h
+local tr=Instance.new("Frame")tr.Size=UDim2.new(0,48,0,26)tr.Position=UDim2.new(1,-64,.5,-13)tr.BackgroundColor3=d and Th.Ac or Th.TOf tr.BorderSizePixel=0 tr.Parent=h Instance.new("UICorner",tr).CornerRadius=UDim.new(1,0)
+local k=Instance.new("Frame")k.Size=UDim2.new(0,20,0,20)k.Position=d and UDim2.new(1,-22,.5,-10)or UDim2.new(0,2,.5,-10)k.BackgroundColor3=Color3.fromRGB(255,255,255)k.BorderSizePixel=0 k.Parent=tr Instance.new("UICorner",k).CornerRadius=UDim.new(1,0)
+local s=d local function ss(v)s=v local co=v and Th.Ac or Th.TOf local po=v and UDim2.new(1,-22,.5,-10)or UDim2.new(0,2,.5,-10)T:Create(tr,TweenInfo.new(.15),{BackgroundColor3=co}):Play()T:Create(k,TweenInfo.new(.15),{Position=po}):Play()if cb then cb(v)end end
+local b=Instance.new("TextButton")b.Size=UDim2.new(1,0,1,0)b.BackgroundTransparency=1 b.Text=""b.Parent=h b.MouseButton1Click:Connect(function()ss(not s)end)return h,ss end
+local function cSl(p,t,mnV,mxV,d,cb)local h=Instance.new("Frame")h.Size=UDim2.new(1,0,0,58)h.BackgroundColor3=Th.Card h.BorderSizePixel=0 h.Parent=p Instance.new("UICorner",h).CornerRadius=UDim.new(0,10)
+local l=Instance.new("TextLabel")l.Size=UDim2.new(1,-20,0,20)l.Position=UDim2.new(0,16,0,4)l.BackgroundTransparency=1 l.Text=t l.TextColor3=Th.Tx l.Font=Enum.Font.GothamMedium l.TextSize=13 l.TextXAlignment=Enum.TextXAlignment.Left l.Parent=h
+local vl=Instance.new("TextLabel")vl.Size=UDim2.new(0,80,0,20)vl.Position=UDim2.new(1,-94,0,4)vl.BackgroundTransparency=1 vl.Text=tostring(d)vl.TextColor3=Th.Ac vl.Font=Enum.Font.GothamBold vl.TextSize=13 vl.TextXAlignment=Enum.TextXAlignment.Right vl.Parent=h
+local tr=Instance.new("Frame")tr.Size=UDim2.new(1,-32,0,8)tr.Position=UDim2.new(0,16,1,-14)tr.BackgroundColor3=Th.Trk tr.BorderSizePixel=0 tr.Parent=h Instance.new("UICorner",tr).CornerRadius=UDim.new(1,0)
+local fl=Instance.new("Frame")fl.Size=UDim2.new((d-mnV)/(mxV-mnV),0,1,0)fl.BackgroundColor3=Th.Ac fl.BorderSizePixel=0 fl.Parent=tr Instance.new("UICorner",fl).CornerRadius=UDim.new(1,0)
+local k=Instance.new("Frame")k.Size=UDim2.new(0,18,0,18)k.Position=UDim2.new((d-mnV)/(mxV-mnV),0,.5,-9)k.BackgroundColor3=Color3.fromRGB(255,255,255)k.BorderSizePixel=0 k.ZIndex=2 k.Parent=tr Instance.new("UICorner",k).CornerRadius=UDim.new(1,0)
+local dr=false local function up(x)local r=cl((x-tr.AbsolutePosition.X)/tr.AbsoluteSize.X,0,1)local v=math.floor(mnV+(mxV-mnV)*r+.5)vl.Text=tostring(v)fl.Size=UDim2.new(r,0,1,0)k.Position=UDim2.new(r,0,.5,-9)if cb then cb(v)end end
+tr.InputBegan:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then dr=true up(i.Position.X)end end)
+U.InputChanged:Connect(function(i)if dr and(i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch)then up(i.Position.X)end end)
+U.InputEnded:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then dr=false end end)
+return h end
+local function cBt(p,t,cb)local b=Instance.new("TextButton")b.Size=UDim2.new(1,0,0,44)b.BackgroundColor3=Th.Ac b.BackgroundTransparency=.1 b.TextColor3=Color3.fromRGB(255,255,255)b.Text=t b.Font=Enum.Font.GothamBold b.TextSize=14 b.AutoButtonColor=false b.Parent=p Instance.new("UICorner",b).CornerRadius=UDim.new(0,10)b.MouseButton1Click:Connect(cb)return b end
+local function cIn(p,t,ph,cb)local h=Instance.new("Frame")h.Size=UDim2.new(1,0,0,48)h.BackgroundColor3=Th.Card h.BorderSizePixel=0 h.Parent=p Instance.new("UICorner",h).CornerRadius=UDim.new(0,10)
+local l=Instance.new("TextLabel")l.Size=UDim2.new(1,-20,0,18)l.Position=UDim2.new(0,12,0,4)l.BackgroundTransparency=1 l.Text=t l.TextColor3=Th.Tx l.Font=Enum.Font.GothamMedium l.TextSize=12 l.TextXAlignment=Enum.TextXAlignment.Left l.Parent=h
+local b=Instance.new("TextBox")b.Size=UDim2.new(1,-24,0,22)b.Position=UDim2.new(0,12,0,22)b.BackgroundColor3=Th.Trk b.BorderSizePixel=0 b.Text=""b.PlaceholderText=ph b.TextColor3=Th.Tx b.PlaceholderColor3=Th.TxD b.Font=Enum.Font.GothamMedium b.TextSize=12 b.ClearTextOnFocus=false b.Parent=h Instance.new("UICorner",b).CornerRadius=UDim.new(0,6)
+b.FocusLost:Connect(function()if cb then cb(b.Text)end end)return b end
+local function cDd(p,t,op,df,cb)local w=Instance.new("Frame")w.Size=UDim2.new(1,0,0,44)w.BackgroundColor3=Th.Card w.BorderSizePixel=0 w.Parent=p Instance.new("UICorner",w).CornerRadius=UDim.new(0,10)
+local hd=Instance.new("TextButton")hd.Size=UDim2.new(1,0,1,0)hd.BackgroundTransparency=1 hd.Text=""hd.AutoButtonColor=false hd.Parent=w
+local l=Instance.new("TextLabel")l.Size=UDim2.new(.55,-16,1,0)l.Position=UDim2.new(0,16,0,0)l.BackgroundTransparency=1 l.Text=t l.TextColor3=Th.Tx l.Font=Enum.Font.GothamMedium l.TextSize=13 l.TextXAlignment=Enum.TextXAlignment.Left l.Parent=hd
+local vl=Instance.new("TextLabel")vl.Size=UDim2.new(.45,-44,1,0)vl.Position=UDim2.new(.55,0,0,0)vl.BackgroundTransparency=1 vl.Text=df or"选择..."vl.TextColor3=Th.Ac vl.Font=Enum.Font.GothamMedium vl.TextSize=12 vl.TextXAlignment=Enum.TextXAlignment.Right vl.Parent=hd
+local ar=Instance.new("TextLabel")ar.Size=UDim2.new(0,20,1,0)ar.Position=UDim2.new(1,-26,0,0)ar.BackgroundTransparency=1 ar.Text="▼"ar.TextColor3=Th.TxD ar.TextSize=12 ar.Font=Enum.Font.GothamBold ar.Parent=hd
+local pp=Instance.new("Frame")pp.Size=UDim2.new(0,300,0,320)pp.Position=UDim2.new(.5,-150,.5,-160)pp.BackgroundColor3=Th.Bg pp.BorderSizePixel=0 pp.ZIndex=500 pp.Visible=false pp.Active=true pp.Parent=mn Instance.new("UICorner",pp).CornerRadius=UDim.new(0,10)
+local ps=Instance.new("UIStroke",pp)ps.Color=Th.Ac ps.Thickness=1.5
+local pt=Instance.new("TextLabel")pt.Size=UDim2.new(1,-80,0,36)pt.Position=UDim2.new(0,40,0,0)pt.BackgroundTransparency=1 pt.Text=t pt.TextColor3=Th.Tx pt.Font=Enum.Font.GothamBold pt.TextSize=14 pt.TextXAlignment=Enum.TextXAlignment.Left pt.ZIndex=501 pt.Parent=pp
+local pc=Instance.new("TextButton")pc.Size=UDim2.new(0,30,0,30)pc.Position=UDim2.new(1,-36,0,3)pc.BackgroundColor3=Th.Cl pc.Text="×"pc.TextColor3=Color3.fromRGB(255,255,255)pc.Font=Enum.Font.GothamBold pc.TextSize=16 pc.AutoButtonColor=false pc.ZIndex=501 pc.Parent=pp Instance.new("UICorner",pc).CornerRadius=UDim.new(1,0)
+local pSc=Instance.new("ScrollingFrame")pSc.Size=UDim2.new(1,-12,1,-48)pSc.Position=UDim2.new(0,6,0,42)pSc.BackgroundTransparency=1 pSc.BorderSizePixel=0 pSc.ScrollBarThickness=4 pSc.ScrollBarImageColor3=Th.Ac pSc.CanvasSize=UDim2.new(0,0,0,0)pSc.AutomaticCanvasSize=Enum.AutomaticSize.Y pSc.ZIndex=501 pSc.Parent=pp
+local pL=Instance.new("UIListLayout",pSc)pL.Padding=UDim.new(0,3)pL.SortOrder=Enum.SortOrder.LayoutOrder
+local pP=Instance.new("UIPadding",pSc)pP.PaddingRight=UDim.new(0,4)
+local sel=df local function blt()for _,c in ipairs(pSc:GetChildren())do if c:IsA("TextButton")then c:Destroy()end end for _,o in ipairs(op)do local b=Instance.new("TextButton")b.Size=UDim2.new(1,0,0,34)b.BackgroundColor3=(o==sel)and Th.Sel or Th.Card b.Text=o b.TextColor3=Th.Tx b.Font=Enum.Font.GothamMedium b.TextSize=12 b.AutoButtonColor=false b.ZIndex=502 b.Parent=pSc Instance.new("UICorner",b).CornerRadius=UDim.new(0,6)b.MouseButton1Click:Connect(function()sel=o vl.Text=o pp.Visible=false if cb then cb(o)end end)end end
+hd.MouseButton1Click:Connect(function()blt()pp.Visible=true end)pc.MouseButton1Click:Connect(function()pp.Visible=false end)return w end
+local function cCo(p,t)local w=Instance.new("Frame")w.Size=UDim2.new(1,0,0,44)w.BackgroundColor3=Th.Card w.BorderSizePixel=0 w.Parent=p Instance.new("UICorner",w).CornerRadius=UDim.new(0,10)w.AutomaticSize=Enum.AutomaticSize.Y
+local hd=Instance.new("TextButton")hd.Size=UDim2.new(1,0,0,44)hd.BackgroundTransparency=1 hd.Text="▶  "..t hd.TextColor3=Th.Tx hd.Font=Enum.Font.GothamBold hd.TextSize=13 hd.TextXAlignment=Enum.TextXAlignment.Left hd.AutoButtonColor=false hd.Parent=w
+local hp=Instance.new("UIPadding",hd)hp.PaddingLeft=UDim.new(0,14)
+local inr=Instance.new("Frame")inr.Size=UDim2.new(1,-12,0,0)inr.Position=UDim2.new(0,6,0,44)inr.BackgroundTransparency=1 inr.AutomaticSize=Enum.AutomaticSize.Y inr.Visible=false inr.Parent=w
+local iL=Instance.new("UIListLayout",inr)iL.Padding=UDim.new(0,4)iL.SortOrder=Enum.SortOrder.LayoutOrder
+local iP=Instance.new("UIPadding",inr)iP.PaddingBottom=UDim.new(0,6)iP.PaddingRight=UDim.new(0,6)
+local ex=false hd.MouseButton1Click:Connect(function()ex=not ex inr.Visible=ex hd.Text=(ex and"▼  "or"▶  ")..t end)return inr end
+local function cST(p,td)local tb=Instance.new("ScrollingFrame")tb.Size=UDim2.new(1,0,0,38)tb.BackgroundColor3=Th.BgD tb.BorderSizePixel=0 tb.ScrollBarThickness=0 tb.CanvasSize=UDim2.new(0,1000,0,0)tb.ScrollingDirection=Enum.ScrollingDirection.X tb.Parent=p Instance.new("UICorner",tb).CornerRadius=UDim.new(0,8)
+local bL=Instance.new("UIListLayout",tb)bL.Padding=UDim.new(0,4)bL.FillDirection=Enum.FillDirection.Horizontal bL.SortOrder=Enum.SortOrder.LayoutOrder bL.VerticalAlignment=Enum.VerticalAlignment.Center
+local bP=Instance.new("UIPadding",tb)bP.PaddingLeft=UDim.new(0,6)bP.PaddingRight=UDim.new(0,6)
+local cbx=Instance.new("Frame")cbx.Size=UDim2.new(1,0,0,0)cbx.BackgroundTransparency=1 cbx.AutomaticSize=Enum.AutomaticSize.Y cbx.Parent=p
+local cL=Instance.new("UIListLayout",cbx)cL.Padding=UDim.new(0,0)cL.SortOrder=Enum.SortOrder.LayoutOrder
+local tBs={}local cts={}
+local function sT2(i)for x,b in pairs(tBs)do if x==i then b.BackgroundColor3=Th.Ac b.TextColor3=Th.Tx else b.BackgroundColor3=Th.Trk b.TextColor3=Th.TxD end end for x,c in pairs(cts)do c.Visible=(x==i)end end
+for i,t in ipairs(td)do local b=Instance.new("TextButton")b.Size=UDim2.new(0,76,0,28)b.BackgroundColor3=Th.Trk b.Text=t.name b.TextColor3=Th.TxD b.Font=Enum.Font.GothamBold b.TextSize=12 b.AutoButtonColor=false b.Parent=tb Instance.new("UICorner",b).CornerRadius=UDim.new(0,6)
+local c=Instance.new("Frame")c.Size=UDim2.new(1,0,0,0)c.BackgroundTransparency=1 c.AutomaticSize=Enum.AutomaticSize.Y c.Visible=false c.Parent=cbx
+local cLay=Instance.new("UIListLayout",c)cLay.Padding=UDim.new(0,4)cLay.SortOrder=Enum.SortOrder.LayoutOrder
+table.insert(tBs,b)table.insert(cts,c)b.MouseButton1Click:Connect(function()sT2(i)end)
+if t.build then local ok,er=pcall(t.build,c)if not ok then warn("[sub "..t.name.."] "..tostring(er))end end end
+sT2(1)return cts end
+
+local CM=nil spawn(function()pcall(function()local ps=lp:WaitForChild("PlayerScripts",5)if not ps then return end local pm=ps:WaitForChild("PlayerModule",5)if not pm then return end local m=require(pm)if not m then return end CM=m:GetControls()end)end)
+local function gMV()if CM then local ok,v=pcall(function()return CM:GetMoveVector()end)if ok and typeof(v)=="Vector3"then return v end end return Vector3.new(0,0,0)end
+local function s2W(mv,c)if mv.Magnitude<.05 then return Vector3.new(0,0,0)end local d=c.RightVector*mv.X+c.LookVector*(-mv.Z)if d.Magnitude>.001 then d=d.Unit*math.min(mv.Magnitude,1)end return d end
+local function fC(pos,c)local l=c.LookVector local f=Vector3.new(l.X,0,l.Z)if f.Magnitude>.01 then return CFrame.lookAt(pos,pos+f.Unit)end return CFrame.new(pos)*(c-c.Position)end
+
+do local p=cTb("信息")tbs["信息"].TextColor3=Th.Ac tbs["信息"].BackgroundTransparency=.85 tbs["信息"].BackgroundColor3=Th.Ac p.Visible=true
+local function r(t)local h=Instance.new("Frame")h.Size=UDim2.new(1,0,0,38)h.BackgroundColor3=Th.Card h.BorderSizePixel=0 h.Parent=p Instance.new("UICorner",h).CornerRadius=UDim.new(0,8)
+local l=Instance.new("TextLabel")l.Size=UDim2.new(1,-20,1,0)l.Position=UDim2.new(0,10,0,0)l.BackgroundTransparency=1 l.Text=t l.TextColor3=Th.Tx l.Font=Enum.Font.GothamMedium l.TextSize=13 l.TextXAlignment=Enum.TextXAlignment.Center l.Parent=h end
+r("昵称: "..lp.DisplayName)r("用户名: "..lp.Name)r("用户ID: "..tostring(lp.UserId))r("账户年龄: "..tostring(lp.AccountAge).." 天")r("服务器人数: "..tostring(#P:GetPlayers()))r("猴脚本")r("作者：小猴")r("交流群 728795447")end
+
+do local p=cTb("飞行")local fo=false local fs=GC.flySpeed local fb,fg
+local function stp()fo=false if fb then fb:Destroy()fb=nil end if fg then fg:Destroy()fg=nil end local c=lp.Character if c then local h=c:FindFirstChildOfClass("Humanoid")if h then h.PlatformStand=false end local a=c:FindFirstChild("Animate")if a then a.Disabled=false end end end
+local function sfl()local c=lp.Character if not c then return end local h=c:FindFirstChildOfClass("Humanoid")local r=c:FindFirstChild("HumanoidRootPart")if not h or not r then return end local at=h.RigType==Enum.HumanoidRigType.R6 and c:FindFirstChild("Torso")or c:FindFirstChild("UpperTorso")or r
+fb=Instance.new("BodyVelocity")fb.MaxForce=Vector3.new(9e9,9e9,9e9)fb.Velocity=Vector3.new(0,0,0)fb.Parent=at
+fg=Instance.new("BodyGyro")fg.P=9e4 fg.MaxTorque=Vector3.new(9e9,9e9,9e9)fg.CFrame=r.CFrame fg.Parent=at
+h.PlatformStand=true local a=c:FindFirstChild("Animate")if a then a.Disabled=true end end
+cTg(p,"飞行（游戏摇杆控制）",false,function(on)if on then fo=true sfl()else stp()end end)
+cSl(p,"飞行速度",10,300,fs,function(v)fs=v GC.flySpeed=v end)
+lp.CharacterAdded:Connect(function()wait(.6)if fo then sfl()end end)
+R.RenderStepped:Connect(function()if not fo then return end local c=lp.Character local h=c and c:FindFirstChildOfClass("Humanoid")local r=c and c:FindFirstChild("HumanoidRootPart")if not h or not r or h.Health<=0 then stp()return end if not fb then return end local mv=gMV()local cm=C.CFrame local d=s2W(mv,cm)fb.Velocity=d*fs fg.CFrame=fC(r.Position,cm)end)end
+
+do local p=cTb("通用")local cf=GC cf.jumpEnabled=false cf.walkEnabled=false cf.gravityEnabled=false
+local DJ=50 local DW=16 local DG=196.2
+local function ap()local c=lp.Character if not c then return end local h=c:FindFirstChildOfClass("Humanoid")if not h then return end h.UseJumpPower=true if cf.jumpEnabled then h.JumpPower=cf.jumpPower else h.JumpPower=DJ end if cf.walkEnabled then h.WalkSpeed=cf.walkSpeed else h.WalkSpeed=DW end end
+cSl(p,"跳跃高度",0,500,cf.jumpPower,function(v)cf.jumpPower=v ap()end)
+cTg(p,"启用跳跃高度修改",false,function(on)cf.jumpEnabled=on ap()end)
+cSl(p,"移动速度",16,500,cf.walkSpeed,function(v)cf.walkSpeed=v ap()end)
+cTg(p,"启用移动速度修改",false,function(on)cf.walkEnabled=on ap()end)
+cSl(p,"重力",0,300,cf.gravity,function(v)cf.gravity=v pcall(function()if cf.gravityEnabled then workspace.Gravity=v end end)end)
+cTg(p,"启用重力修改",false,function(on)cf.gravityEnabled=on pcall(function()if on then workspace.Gravity=cf.gravity else workspace.Gravity=DG end end)end)
+lp.CharacterAdded:Connect(function(ch)local h=ch:WaitForChild("Humanoid",5)if not h then return end wait(.3)h.UseJumpPower=true h.JumpPower=cf.jumpEnabled and cf.jumpPower or DJ h.WalkSpeed=cf.walkEnabled and cf.walkSpeed or DW pcall(function()workspace.Gravity=cf.gravityEnabled and cf.gravity or DG end)end)
+local lk=0 R.Heartbeat:Connect(function()local n=os.clock()if n-lk<.5 then return end lk=n local c=lp.Character local h=c and c:FindFirstChildOfClass("Humanoid")if not h then return end if cf.jumpEnabled and math.abs(h.JumpPower-cf.jumpPower)>.1 then h.JumpPower=cf.jumpPower end if cf.walkEnabled and math.abs(h.WalkSpeed-cf.walkSpeed)>.1 then h.WalkSpeed=cf.walkSpeed end if cf.gravityEnabled and math.abs(workspace.Gravity-cf.gravity)>.1 then workspace.Gravity=cf.gravity end end)
+local nc cTg(p,"穿墙",false,function(on)if nc then nc:Disconnect()nc=nil end if on then nc=R.Stepped:Connect(function()local c=lp.Character if not c then return end for _,pp in ipairs(c:GetDescendants())do if pp:IsA("BasePart")then pp.CanCollide=false pp.Massless=true end end end)end end)
+local ij=false cTg(p,"无限跳",false,function(on)ij=on end)
+U.JumpRequest:Connect(function()if ij then local h=lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")if h then pcall(function()h:ChangeState(Enum.HumanoidStateType.Jumping)end)end end end)
+cTg(p,"夜视",false,function(on)if on then L.Brightness=3 L.Ambient=Color3.fromRGB(255,255,255)L.FogEnd=1e5 L.ClockTime=12 else L.Brightness=1 L.Ambient=Color3.fromRGB(70,70,70)L.FogEnd=1e4 end end)
+cBt(p,"飞行",function()pcall(function()loadstring(game:HttpGet("https://pastebin.com/raw/rCxLWyL5"))()end)end)
+cBt(p,"汉化",function()TX="TX Script"Script="全自动翻译"pcall(function()loadstring(game:HttpGet("https://raw.githubusercontent.com/JsYb666/Item/refs/heads/main/Auto-language"))()end)end)
+local ei=cCo(p,"娱乐功能")
+cBt(ei,"变成小猫",function()pcall(function()loadstring(game:HttpGet("https://pastebin.com/raw/Y1MkBRn3"))()end)end)
+cBt(ei,"动作脚本",function()pcall(function()loadstring(game:HttpGet("https://raw.githubusercontent.com/Gazer-Ha/Free-emote/refs/heads/main/Delta mad stuffs"))()end)end)end
+
+do local p=cTb("服务器脚本")
+local ni=cCo(p,"自然灾害")cBt(ni,"黑洞脚本",function()pcall(function()loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-BLACK-HOLE-30646"))()end)end)
+local si=cCo(p,"极速传奇 · 小猴")
+pcall(function()
+local S={go=false,ar="City",as=false,bt=0,ab=false,ps=false}local S2={ar="City",orb="Yellow Orb",rt=false,mt=1}
+local aN={"城市","雪城","熔岩城","传奇公路","丛林","沙漠","太空"}local aI={"City","Snow City","Magma City","Legends Highway","Speed Jungle","Desert","Space"}
+local M={}pcall(function()if workspace:FindFirstChild("raceMaps")then for _,v in pairs(workspace.raceMaps:GetChildren())do table.insert(M,v.Name)end end end)
+local sM2=""local sCr=""local sPt=""local sEv=""
+local crN={"300水晶[城市]","600水晶[城市]","1.2K水晶[城市]","2.5K水晶[城市]","4K水晶[雪城]","8K水晶[熔岩城]","40K水晶[沙漠]","50K水晶[沙漠]","100K水晶[传奇公路]","150K水晶[太空]","1M水晶[丛林]"}
+local crI={"Red Crystal","Blue Crystal","Yellow Crystal","Lightning Crystal","Snow Crystal","Lava Crystal","Desert Crystal","Electro Crystal","Electro Legends Crystal","Alien Crystal","Jungle Crystal"}
+local crM={}for i,n in ipairs(crN)do crM[n]=crI[i]end
+local ptN={"斯威夫特武士","终极超速小兔","金色轨迹","彩虹轨迹","龙火轨迹","火焰刺猬","电光雷宠"}
+local ptI={"Swift Samurai","Ultimate Overdrive Bunny","Hyperblast","Rainbow Steps","Dragonfire","Flaming Hedgehog","Electro Golem"}
+local ptM={}for i,n in ipairs(ptN)do ptM[n]=ptI[i]end
+local evN={"斯威夫特武士","火焰刺猬","电光雷宠","终极超速小兔"}
+local evI={"Swift Samurai","Flaming Hedgehog","Electro Golem","Ultimate Overdrive Bunny"}
+local evM={}for i,n in ipairs(evN)do evM[n]=evI[i]end
+cST(si,{
+{name="主要",build=function(p)
+cBt(p,"收集全部宝箱",function()pcall(function()for _,v in pairs(game.ReplicatedStorage.chestRewards:GetChildren())do game.ReplicatedStorage.rEvents.checkChestRemote:InvokeServer(v.Name)end end)end)
+cBt(p,"解锁全部通行证",function()pcall(function()for _,v in ipairs(game:GetService("ReplicatedStorage").gamepassIds:GetChildren())do v.Parent=lp.ownedGamepasses end end)end)
+cTg(p,"吸全部环",false,function(s)_G.HoopEnabled=s if s then spawn(function()while _G.HoopEnabled do pcall(function()local c=lp.Character if c and c:FindFirstChild("HumanoidRootPart")and workspace:FindFirstChild("Hoops")then local hr=c.HumanoidRootPart for _,ho in ipairs(workspace.Hoops:GetChildren())do if ho.Name=="Hoop"then ho.CFrame=hr.CFrame end end end end)wait()end end)end end)
+cTg(p,"自动抽奖",false,function(s)S.as=s if s then spawn(function()while S.as do pcall(function()game:GetService("ReplicatedStorage").rEvents.openFortuneWheelRemote:InvokeServer("openFortuneWheel",game:GetService("ReplicatedStorage").fortuneWheelChances["Fortune Wheel"])end)wait(1)end end)end end)
+cTg(p,"自动收集奖励",false,function(s)_G.AutoCollectReward=s if s then spawn(function()while _G.AutoCollectReward do pcall(function()for i=1,8 do game:GetService("ReplicatedStorage"):WaitForChild("rEvents"):WaitForChild("freeGiftClaimRemote"):InvokeServer("claimGift",i)end end)wait()end end)end end)
+end},
+{name="卡宠",build=function(p)
+cDd(p,"地区",aN,"城市",function(v)local i=table.find(aN,v)if i then S.ar=aI[i]end end)
+local orbs={{"紫球","Ethereal Orb",20,.03},{"红球","Red Orb",20,.03},{"蓝球","Blue Orb",20,.03},{"橙球","Orange Orb",20,.03},{"经验球","Yellow Orb",50,.07}}
+for _,info in ipairs(orbs)do local on=info[1]local oi=info[2]local cn=info[3]local dt=info[4]
+cTg(p,on,false,function(s)S.go=s if s then spawn(function()while S.go do pcall(function()for _=1,cn do game.ReplicatedStorage.rEvents.orbEvent:FireServer("collectOrb",oi,S.ar)end end)wait(dt)end end)end end)end
+cDd(p,"球类型（倍速）",{"紫球","红球","蓝球","橙球","经验球"},"紫球",function(v)local m={["紫球"]="Ethereal Orb",["红球"]="Red Orb",["蓝球"]="Blue Orb",["橙球"]="Orange Orb",["经验球"]="Yellow Orb"}if m[v]then S2.orb=m[v]end end)
+cIn(p,"倍速数值","默认为1",function(v)local n=tonumber(v)or 1 if n<1 then n=1 elseif n>10000 then n=10000 end S2.mt=n end)
+cTg(p,"倍速卡宠总开关",false,function(s)S2.rt=s if s then spawn(function()while S2.rt do if lp:GetAttribute("IsMaxLevel")==true then S2.rt=false break end pcall(function()local e=game:GetService("ReplicatedStorage").rEvents.orbEvent for _=1,S2.mt do e:FireServer("collectOrb",S2.orb,S2.ar)end end)wait()end end)end end)
+end},
+{name="宝石",build=function(p)
+local g={{"城市宝石","City"},{"雪城宝石","Snow City"},{"熔岩城宝石","Magma City"},{"传奇公路宝石","Legends Highway"},{"丛林宝石","Speed Jungle"},{"沙漠宝石","Desert"},{"太空宝石","Space"}}
+for _,info in ipairs(g)do local lb=info[1]local ar=info[2]
+cTg(p,lb,false,function(s)_G["gem_"..ar]=s if s then spawn(function()while _G["gem_"..ar]do pcall(function()for _=1,10 do game:GetService("ReplicatedStorage").rEvents.orbEvent:FireServer("collectOrb","Gem",ar)end end)wait()end end)end end)end
+end},
+{name="比赛",build=function(p)
+cTg(p,"自动比赛",false,function(s)_G.autoRace=s if s then spawn(function()while _G.autoRace do pcall(function()game:GetService("ReplicatedStorage").rEvents.raceEvent:FireServer("joinRace")end)wait()end end)end end)
+if #M>0 then cDd(p,"比赛终点",M,M[1],function(v)sM2=v end)if sM2==""then sM2=M[1]end end
+cBt(p,"传送到终点",function()pcall(function()if sM2~=""and workspace:FindFirstChild("raceMaps")then local m=workspace.raceMaps:FindFirstChild(sM2)local c=lp.Character if m and m:FindFirstChild("finishPart")and c and c:FindFirstChild("HumanoidRootPart")then c.HumanoidRootPart.CFrame=m.finishPart.CFrame end end end)end)
+cTg(p,"自动胜利",false,function(s)_G.autoWin=s if s then spawn(function()while _G.autoWin do pcall(function()local rE=game:GetService("ReplicatedStorage").rEvents local c=lp.Character local hr=c and c:FindFirstChild("HumanoidRootPart")if not hr then return end rE.raceEvent:FireServer("joinRace")
+if game.PlaceId==3101667897 then hr.CFrame=workspace.raceMaps.Grassland.finishPart.CFrame wait(.1)hr.CFrame=workspace.raceMaps.Magma.finishPart.CFrame wait(.1)hr.CFrame=workspace.raceMaps.Desert.finishPart.CFrame wait(.3)
+elseif game.PlaceId==3276265788 then hr.CFrame=workspace.raceMaps.Speedway.finishPart.CFrame wait(.2)
+elseif game.PlaceId==3232996272 then hr.CFrame=workspace.raceMaps.Starway.finishPart.CFrame wait(.2)end end)wait()end end)end end)
+end},
+{name="传送",build=function(p)
+local tp={{"城市",Vector3.new(2002.01,1.26,985.23)},{"雪城",Vector3.new(-9675.25,59.64,3783.5)},{"熔岩城",Vector3.new(-11052.42,217.6,4898.76)},{"传奇公路",Vector3.new(-13095.26,217.6,5905.24)},{"丛林",Vector3.new(-15267.9,399,5575.7)}}
+for _,i in ipairs(tp)do local n=i[1]local po=i[2]cBt(p,n,function()local c=lp.Character if c and c:FindFirstChild("HumanoidRootPart")then c.HumanoidRootPart.CFrame=CFrame.new(po)end end)end
+end},
+{name="重生",build=function(p)
+cTg(p,"自动重生",false,function(s)_G.autoRebirth=s if s then spawn(function()while _G.autoRebirth do pcall(function()game:GetService("ReplicatedStorage").rEvents.rebirthEvent:FireServer("rebirthRequest")end)wait()end end)end end)
+cIn(p,"重生目标次数","输入数值",function(v)S.bt=tonumber(v)or 0 end)
+cTg(p,"重生到指定次数",false,function(s)S.ab=s if s then spawn(function()while S.ab do local o,v=pcall(function()return lp.leaderstats.Rebirths.Value end)if o and v and v>=S.bt then S.ab=false break end pcall(function()game:GetService("ReplicatedStorage").rEvents.rebirthEvent:FireServer("rebirthRequest")end)wait(.1)end end)end end)
+end},
+{name="修改",build=function(p)
+local m={{"修改经验值",function(v)lp.exp.Value=v end},{"修改等级",function(v)lp.level.Value=v end},{"修改比赛数",function(v)lp.leaderstats.Races.Value=v end},{"修改环数",function(v)lp.leaderstats.Hoops.Value=v end},{"修改重生",function(v)lp.leaderstats.Rebirths.Value=v end},{"修改步数",function(v)lp.leaderstats.Steps.Value=v end},{"修改宝石",function(v)lp.Gems.Value=v end}}
+for _,i in ipairs(m)do local l=i[1]local f=i[2]cIn(p,l,"输入数值",function(v)local n=tonumber(v)if n then pcall(function()f(n)end)end end)end
+end},
+{name="宠物",build=function(p)
+cDd(p,"选择水晶",crN,"",function(v)sCr=crM[v]or""end)
+cBt(p,"购买水晶一次",function()pcall(function()game:GetService("ReplicatedStorage").rEvents.openCrystalRemote:InvokeServer("openCrystal",sCr)end)end)
+cTg(p,"自动购买水晶",false,function(s)_G.autoCrystal=s if s then spawn(function()while _G.autoCrystal do pcall(function()game:GetService("ReplicatedStorage").rEvents.openCrystalRemote:InvokeServer("openCrystal",sCr)end)wait(.1)end end)end end)
+cDd(p,"选择宠物",ptN,"",function(v)sPt=ptM[v]or""end)
+cBt(p,"购买宠物一次",function()pcall(function()if sPt==""then return end local pe=game:GetService("ReplicatedStorage").cPetShopFolder:FindFirstChild(sPt)if pe then game:GetService("ReplicatedStorage").cPetShopRemote:InvokeServer(pe)end end)end)
+cTg(p,"自动购买宠物",false,function(s)S.ps=s if s then spawn(function()while S.ps do pcall(function()if sPt==""then return end local pe=game:GetService("ReplicatedStorage").cPetShopFolder:FindFirstChild(sPt)if pe then game:GetService("ReplicatedStorage").cPetShopRemote:InvokeServer(pe)end end)wait(.1)end end)end end)
+cDd(p,"选择进化宠物",evN,"",function(v)sEv=evM[v]or""end)
+cTg(p,"自动进化",false,function(s)_G.autoEvolve=s if s then spawn(function()while _G.autoEvolve do pcall(function()if sEv~=""then game:GetService("ReplicatedStorage").rEvents.petEvolveEvent:FireServer("evolvePet",sEv)end end)wait(.1)end end)end end)
+end},
+{name="说明",build=function(p)
+local h=Instance.new("Frame")h.Size=UDim2.new(1,0,0,200)h.BackgroundColor3=Th.Card h.BorderSizePixel=0 h.Parent=p Instance.new("UICorner",h).CornerRadius=UDim.new(0,8)
+local l=Instance.new("TextLabel")l.Size=UDim2.new(1,-16,1,-16)l.Position=UDim2.new(0,8,0,8)l.BackgroundTransparency=1 l.Text="适合卡宠的重生次数：\n末尾带奇数 9，买个无限等级，卡前先适配宠物\n\n9 / 19 / 29 / 39 / 49 / 59\n69 / 79 / 89 / 99\n109-199 / 209-299\n309-399 / 409-599\n609-699 / 709-799\n809-899 / 909-999"l.TextColor3=Th.Tx l.Font=Enum.Font.GothamMedium l.TextSize=12 l.TextWrapped=true l.TextXAlignment=Enum.TextXAlignment.Left l.TextYAlignment=Enum.TextYAlignment.Top l.Parent=h
+end},
+{name="通用",build=function(p)
+cBt(p,"去雾",function()local LL=game:GetService("Lighting")LL.FogStart=3276634343 LL.FogEnd=3276734343 end)
+local cn cTg(p,"穿墙",false,function(s)if s then cn=R.Stepped:Connect(function()local c=lp.Character if not c then return end for _,pp in ipairs(c:GetDescendants())do if pp:IsA("BasePart")then pp.CanCollide=false end end end)else if cn then cn:Disconnect()cn=nil end end end)
+end},
+{name="服务器",build=function(p)
+cBt(p,"重进当前服务器",function()pcall(function()game:GetService("TeleportService"):Teleport(game.PlaceId,lp)end)end)
+cBt(p,"切换服务器",function()pcall(function()local TS=game:GetService("TeleportService")local req=syn and syn.request or http_request or request or(http and http.request)if not req then TS:Teleport(game.PlaceId,lp)return end local o,r=pcall(function()return req({Url="https://games.roblox.com/v1/games/"..game.PlaceId.."/servers/Public?limit=100&excludeFullGames=true",Method="GET"})end)if o and r and r.Body then local o2,d=pcall(function()return H:JSONDecode(r.Body)end)if o2 and d and d.data and #d.data>0 then local t=d.data[math.random(1,#d.data)]TS:TeleportToPlaceInstance(game.PlaceId,t.id,lp)return end end TS:Teleport(game.PlaceId,lp)end)end)
+end},
+})end)
+
+local ei=cCo(p,"吃吃世界 · 小猴")
+pcall(function()
+local E={as=false,em=false,emult=2,ws=16,sf=false,ab=false,lv=false,ch=false,chs=false,ar=100}
+local AC=Instance.new("Frame")AC.Name="AimbotCircle"AC.Parent=mn AC.Size=UDim2.new(0,E.ar*2,0,E.ar*2)AC.Position=UDim2.new(.5,-E.ar,.5,-E.ar)AC.BackgroundTransparency=1 AC.BorderSizePixel=0 AC.Visible=false AC.ZIndex=300
+local cS=Instance.new("UIStroke",AC)cS.Color=Color3.new(1,1,1)cS.Thickness=2 cS.Parent=AC Instance.new("UICorner",AC).CornerRadius=UDim.new(1,0)
+local CG=Instance.new("ScreenGui")CG.Name="EatWorldCrosshair"CG.Parent=gui CG.ResetOnSpawn=false CG.IgnoreGuiInset=true CG.DisplayOrder=1000
+local CF=Instance.new("Frame")CF.Parent=CG CF.Size=UDim2.new(0,30,0,30)CF.Position=UDim2.new(.5,-15,.5,-15)CF.BackgroundTransparency=1 CF.Visible=false
+local hL=Instance.new("Frame",CF)hL.Size=UDim2.new(1,0,0,2)hL.Position=UDim2.new(0,0,.5,-1)hL.BackgroundColor3=Color3.new(1,1,1)hL.BorderSizePixel=0
+local vL=Instance.new("Frame",CF)vL.Size=UDim2.new(0,2,1,0)vL.Position=UDim2.new(.5,-1,0,0)vL.BackgroundColor3=Color3.new(1,1,1)vL.BorderSizePixel=0
+local dt=Instance.new("Frame",CF)dt.Size=UDim2.new(0,6,0,6)dt.Position=UDim2.new(.5,-3,.5,-3)dt.BackgroundColor3=Color3.new(1,1,1)dt.BorderSizePixel=0 Instance.new("UICorner",dt).CornerRadius=UDim.new(1,0)
+R.Heartbeat:Connect(function()if not E.sf then return end local mc=lp.Character if not mc then return end local mr=mc:FindFirstChild("HumanoidRootPart")if not mr then return end local nr=nil local md=math.huge for _,p in ipairs(P:GetPlayers())do if p~=lp and p.Character and p.Character:FindFirstChild("HumanoidRootPart")then local d=(p.Character.HumanoidRootPart.Position-mr.Position).Magnitude if d<md then md=d nr=p end end end if nr then local tr=nr.Character.HumanoidRootPart local of=tr.CFrame.LookVector*-2.5 mr.CFrame=CFrame.new(tr.Position+of,tr.Position)end end)
+R:BindToRenderStep("EatWorldLV",Enum.RenderPriority.Camera.Value+1,function()if not E.lv then return end local c=lp.Character if not c then return end local r=c:FindFirstChild("HumanoidRootPart")if not r then return end local cd=C.CFrame.LookVector local fd=Vector3.new(cd.X,0,cd.Z)if fd.Magnitude>.01 then r.CFrame=CFrame.new(r.Position,r.Position+fd)end end)
+R.RenderStepped:Connect(function()if not E.ab then AC.Visible=false return end AC.Visible=true AC.Size=UDim2.new(0,E.ar*2,0,E.ar*2)AC.Position=UDim2.new(.5,-E.ar,.5,-E.ar)
+local cp=C.CFrame.Position local cd=math.huge local cl2=nil for _,p in ipairs(P:GetPlayers())do if p~=lp then local ch=p.Character if ch and ch:FindFirstChild("HumanoidRootPart")then local tp=ch.HumanoidRootPart.Position local sp,os=C:WorldToScreenPoint(tp)if os then local cx=C.ViewportSize.X/2 local cy=C.ViewportSize.Y/2 local dfc=(Vector2.new(sp.X,sp.Y)-Vector2.new(cx,cy)).Magnitude if dfc<=E.ar then local rd=(tp-cp).Magnitude if rd<cd then cd=rd cl2=p end end end end end end
+if cl2 and cl2.Character and cl2.Character:FindFirstChild("HumanoidRootPart")then local tp=cl2.Character.HumanoidRootPart.Position local dr=(tp-cp).Unit C.CFrame=C.CFrame:Lerp(CFrame.new(cp,cp+dr),.2)end end)
+R.Heartbeat:Connect(function()if E.ch and E.chs then CF.Rotation=(CF.Rotation+1)%360 elseif E.ch and not E.chs then CF.Rotation=0 end CF.Visible=E.ch end)
+spawn(function()while true do if E.as then local c=lp.Character if c then local h=c:FindFirstChildOfClass("Humanoid")if h then for _,t in pairs(h:GetPlayingAnimationTracks())do t:AdjustSpeed(3.0)end end end end wait(.3)end end)
+pcall(function()local rs=game:GetService("ReplicatedStorage")local function sc(ct)for _,o in pairs(ct:GetDescendants())do if o:IsA("RemoteEvent")then local n=o.Name:lower()if n:find("eat")or n:find("consume")or n:find("food")then if o:GetAttribute("MSH")then continue end o:SetAttribute("MSH",true)local of=o.FireServer o.FireServer=function(s,...)if E.em then for i=1,E.emult do of(s,...)wait(.05)end return end return of(s,...)end end end end end sc(rs)pcall(function()sc(game:GetService("ReplicatedFirst"))end)pcall(function()sc(workspace)end)end)
+spawn(function()while true do wait(.1)local c=lp.Character if c then local h=c:FindFirstChild("Humanoid")if h and h.WalkSpeed~=E.ws then h.WalkSpeed=E.ws end end end end)
+local function lFS()pcall(function()local fg=Instance.new("ScreenGui")fg.Name="EatWorldFlight"fg.Parent=gui fg.ResetOnSpawn=false
+local F=Instance.new("Frame",fg)F.BackgroundColor3=Color3.fromRGB(163,255,137)F.Position=UDim2.new(.1,0,.38,0)F.Size=UDim2.new(0,190,0,57)F.Active=true F.Draggable=true Instance.new("UICorner",F).CornerRadius=UDim.new(0,8)
+local up=Instance.new("TextButton",F)up.BackgroundColor3=Color3.fromRGB(79,255,152)up.Size=UDim2.new(0,44,0,28)up.Text="上升"up.TextSize=14 up.TextColor3=Color3.new(0,0,0)Instance.new("UICorner",up).CornerRadius=UDim.new(0,6)
+local dn=Instance.new("TextButton",F)dn.BackgroundColor3=Color3.fromRGB(215,255,121)dn.Position=UDim2.new(0,0,.49,0)dn.Size=UDim2.new(0,44,0,28)dn.Text="下落"dn.TextSize=14 dn.TextColor3=Color3.new(0,0,0)Instance.new("UICorner",dn).CornerRadius=UDim.new(0,6)
+local on=Instance.new("TextButton",F)on.BackgroundColor3=Color3.fromRGB(255,249,74)on.Position=UDim2.new(.7,0,.49,0)on.Size=UDim2.new(0,56,0,28)on.Text="飞"on.TextSize=14 on.TextColor3=Color3.new(0,0,0)Instance.new("UICorner",on).CornerRadius=UDim.new(0,6)
+local lb=Instance.new("TextLabel",F)lb.BackgroundColor3=Color3.fromRGB(242,60,255)lb.Position=UDim2.new(.47,0,0,0)lb.Size=UDim2.new(0,100,0,28)lb.Text="小猴"lb.TextColor3=Color3.new(0,0,0)lb.TextSize=14 lb.TextScaled=true Instance.new("UICorner",lb).CornerRadius=UDim.new(0,6)
+local pl=Instance.new("TextButton",F)pl.BackgroundColor3=Color3.fromRGB(133,145,255)pl.Position=UDim2.new(.23,0,0,0)pl.Size=UDim2.new(0,45,0,28)pl.Text="+"pl.TextSize=14 pl.TextColor3=Color3.new(0,0,0)Instance.new("UICorner",pl).CornerRadius=UDim.new(0,6)
+local sl2=Instance.new("TextLabel",F)sl2.BackgroundColor3=Color3.fromRGB(255,85,0)sl2.Position=UDim2.new(.468,0,.49,0)sl2.Size=UDim2.new(0,44,0,28)sl2.Text="1"sl2.TextColor3=Color3.new(0,0,0)sl2.TextSize=14 sl2.TextScaled=true Instance.new("UICorner",sl2).CornerRadius=UDim.new(0,6)
+local mi=Instance.new("TextButton",F)mi.BackgroundColor3=Color3.fromRGB(123,255,247)mi.Position=UDim2.new(.23,0,.49,0)mi.Size=UDim2.new(0,45,0,29)mi.Text="-"mi.TextSize=14 mi.TextColor3=Color3.new(0,0,0)Instance.new("UICorner",mi).CornerRadius=UDim.new(0,6)
+local cb=Instance.new("TextButton",F)cb.BackgroundColor3=Color3.fromRGB(225,25,0)cb.Size=UDim2.new(0,45,0,28)cb.Text="X"cb.TextSize=20 cb.Position=UDim2.new(1,-45,0,-28)Instance.new("UICorner",cb).CornerRadius=UDim.new(0,6)
+local sp=1 local ch=lp.Character local hm=ch and ch:FindFirstChildWhichIsA("Humanoid")local nw=false
+cb.MouseButton1Click:Connect(function()fg:Destroy()end)
+up.MouseButton1Click:Connect(function()if ch and ch:FindFirstChild("HumanoidRootPart")then ch.HumanoidRootPart.CFrame=ch.HumanoidRootPart.CFrame+Vector3.new(0,3,0)end end)
+dn.MouseButton1Click:Connect(function()if ch and ch:FindFirstChild("HumanoidRootPart")then ch.HumanoidRootPart.CFrame=ch.HumanoidRootPart.CFrame+Vector3.new(0,-3,0)end end)
+pl.MouseButton1Click:Connect(function()sp=sp+1 sl2.Text=tostring(sp)end)
+mi.MouseButton1Click:Connect(function()if sp>1 then sp=sp-1 sl2.Text=tostring(sp)else sl2.Text="错误"wait(.2)sl2.Text="1"end end)
+lp.CharacterAdded:Connect(function(nc)ch=nc hm=ch:FindFirstChildOfClass("Humanoid")end)
+on.MouseButton1Click:Connect(function()nw=not nw if nw then if hm then for _,st in pairs(Enum.HumanoidStateType:GetEnumItems())do hm:SetStateEnabled(st,false)end hm:ChangeState(Enum.HumanoidStateType.Swimming)end if ch and ch:FindFirstChild("Animate")then ch.Animate.Disabled=true end if hm then for _,v in pairs(hm:GetPlayingAnimationTracks())do v:AdjustSpeed(0)end end
+spawn(function()while nw and ch and hm do R.Heartbeat:Wait()if hm.MoveDirection.Magnitude>0 then ch:TranslateBy(hm.MoveDirection*sp)end end end)
+local at=hm and hm.RigType==Enum.HumanoidRigType.R6 and ch:FindFirstChild("Torso")or ch:FindFirstChild("UpperTorso")
+if at then local bg=Instance.new("BodyGyro",at)bg.P=9e4 bg.maxTorque=Vector3.new(9e9,9e9,9e9)bg.CFrame=at.CFrame local bv=Instance.new("BodyVelocity",at)bv.Velocity=Vector3.new(0,0,0)bv.MaxForce=Vector3.new(9e9,9e9,9e9)if hm then hm.PlatformStand=true end
+spawn(function()while nw and ch and hm and hm.Health>0 do R.RenderStepped:Wait()bg.CFrame=C.CFrame end bg:Destroy()bv:Destroy()if hm then hm.PlatformStand=false end if ch and ch:FindFirstChild("Animate")then ch.Animate.Disabled=false end end)end
+else if hm then for _,st in pairs(Enum.HumanoidStateType:GetEnumItems())do hm:SetStateEnabled(st,true)end hm:ChangeState(Enum.HumanoidStateType.Running)end if ch and ch:FindFirstChild("Animate")then ch.Animate.Disabled=false end end end)end)end
+cST(ei,{
+{name="主要",build=function(p)
+cTg(p,"动作加速（吃东西/搬起）",false,function(v)E.as=v end)
+cTg(p,"吃一口长好几倍",false,function(v)E.em=v end)
+cSl(p,"吃倍数",1,10,E.emult,function(v)E.emult=v end)
+cSl(p,"移动速度",16,200,E.ws,function(v)E.ws=v local c=lp.Character if c then local h=c:FindFirstChild("Humanoid")if h then h.WalkSpeed=v end end end)
+cBt(p,"召唤飞行脚本",function()lFS()end)
+end},
+{name="视觉",build=function(p)
+cTg(p,"自瞄",false,function(v)E.ab=v if not v then AC.Visible=false end end)
+cSl(p,"自瞄半径",50,400,E.ar,function(v)E.ar=v end)
+cTg(p,"平滑跟随",false,function(v)E.sf=v end)
+cTg(p,"锁定视角",false,function(v)E.lv=v end)
+cTg(p,"准星",false,function(v)E.ch=v end)
+cTg(p,"准星旋转",false,function(v)E.chs=v if E.ch then CF.Rotation=0 end end)
+end},
+})end)end
+
+do local p=cTb("传送")
+local mf=false lf=false af=false local fc={}local lfc={}local ac=nil local pb={}local sp=nil local tf=false local op=nil local wb=false local ltp=nil local plv=false local stl=nil
+local function SC(p)if not p then return nil end local c=p.Character if not c or not c.Parent then return nil end return c end
+local function SH(c)if not c then return nil end return c:FindFirstChildOfClass("Humanoid")end
+local function SR(c)if not c then return nil end return c:FindFirstChild("HumanoidRootPart")end
+local function TM(s)mf=s for _,c in pairs(fc)do if c then pcall(function()c:Disconnect()end)end end fc={}if mf then
+local s1=R.Stepped:Connect(function()if not mf then return end local c=SC(lp)local h=SH(c)local r=SR(c)if h and r then pcall(function()h.PlatformStand=false h.Sit=false h.AutoRotate=true local st=h:GetState()if st==Enum.HumanoidStateType.Physics or st==Enum.HumanoidStateType.FallingDown or st==Enum.HumanoidStateType.Ragdoll then h:ChangeState(Enum.HumanoidStateType.GettingUp)end end)end
+for _,p in pairs(P:GetPlayers())do if p~=lp then local cc=SC(p)if cc then for _,pt in pairs(cc:GetDescendants())do if pt:IsA("BasePart")then pcall(function()pt.CanCollide=false end)end end end end end end)table.insert(fc,s1)
+local h1=R.Heartbeat:Connect(function()if not mf then return end local c=SC(lp)local r=SR(c)local h=SH(c)if h and r then pcall(function()local cv=r.AssemblyLinearVelocity h:ChangeState(Enum.HumanoidStateType.Running)local sy=cl(cv.Y,-40,40)r.AssemblyAngularVelocity=Vector3.new(50000,50000,50000)r.AssemblyLinearVelocity=Vector3.new(cv.X*1.1,sy,cv.Z*1.1)R.RenderStepped:Wait()if r and r.Parent then r.AssemblyAngularVelocity=Vector3.new(0,0,0)end end)end end)table.insert(fc,h1)end end
+local function TA(s)af=s if ac then pcall(function()ac:Disconnect()end)ac=nil end if af then ac=R.Stepped:Connect(function()if not af then return end local c=SC(lp)local h=SH(c)local r=SR(c)if h and r then pcall(function()if h.Sit then return end if h:GetState()==Enum.HumanoidStateType.Seated then return end h.PlatformStand=false h.Sit=false h.AutoRotate=true local st=h:GetState()if st==Enum.HumanoidStateType.Physics or st==Enum.HumanoidStateType.FallingDown or st==Enum.HumanoidStateType.Ragdoll then h:ChangeState(Enum.HumanoidStateType.GettingUp)end end)end end)end end
+local function TTP()if not sp then return end local c=SC(sp)local h=c and SR(c)local m=SR(SC(lp))if not h or not m then return end m.CFrame=CFrame.new(h.Position+h.CFrame.LookVector*5)end
+local function TFP()if tf or not sp then return end local tc=SC(sp)local th=tc and SR(tc)local mh=SR(SC(lp))if not th or not mh then return end tf=true op=mh.Position wb=mf if not mf then TM(true)end
+spawn(function()local st=tick()local dr=1 local ls=tick()while tick()-st<3 do local tc2=SC(sp)local th2=tc2 and SR(tc2)if not th2 then break end if tick()-ls>.15 then dr=dr*-1 ls=tick()end local mh2=SR(SC(lp))if mh2 then mh2.CFrame=CFrame.new(th2.Position+th2.CFrame.LookVector*(dr*2))end wait(.05)end
+local mh3=SR(SC(lp))if mh3 and op then mh3.Position=op mh3.AssemblyAngularVelocity=Vector3.new(0,0,0)mh3.AssemblyLinearVelocity=Vector3.new(0,0,0)end if not wb then TM(false)end tf=false end)end
+local function TLF(s)lf=s for _,c in pairs(lfc)do if c then pcall(function()c:Disconnect()end)end end lfc={}if lf then if not sp then lf=false return end local mh=SR(SC(lp))if not mh then lf=false return end ltp=sp op=mh.Position wb=mf if not mf then TM(true)end
+local lc=R.Heartbeat:Connect(function()if not lf then return end local tc=SC(ltp)if not tc then TLF(false)return end local th=SR(tc)if not th then return end local of=math.sin(tick()*6)*2.5 local m2=SR(SC(lp))if m2 then m2.CFrame=CFrame.new(th.Position+th.CFrame.LookVector*of)end end)table.insert(lfc,lc)
+local lv=P.PlayerRemoving:Connect(function(pp)if pp==ltp and lf then TLF(false)end end)table.insert(lfc,lv)
+else local mh=SR(SC(lp))if mh and op then mh.Position=op mh.AssemblyAngularVelocity=Vector3.new(0,0,0)mh.AssemblyLinearVelocity=Vector3.new(0,0,0)end if not wb then TM(false)end ltp=nil op=nil end end
+local pls=nil
+local function RPL()for _,b in pairs(pb)do pcall(function()b:Destroy()end)end pb={}if not pls then return end local pl={}for _,p in pairs(P:GetPlayers())do if p~=lp then table.insert(pl,p)end end table.sort(pl,function(a,b)return a.Name<b.Name end)
+local y=5 for _,p in pairs(pl)do local b=Instance.new("TextButton")b.Size=UDim2.new(.9,0,0,22)b.Position=UDim2.new(.05,0,0,y)b.Text=p.Name b.BackgroundColor3=(sp==p)and Th.Sel or Color3.fromRGB(40,40,50)b.TextColor3=Color3.fromRGB(255,255,255)b.Font=Enum.Font.GothamMedium b.TextSize=12 b.BorderSizePixel=0 b.Parent=pls Instance.new("UICorner",b).CornerRadius=UDim.new(0,4)
+b.MouseButton1Click:Connect(function()for _,bb in pairs(pb)do bb.BackgroundColor3=Color3.fromRGB(40,40,50)end b.BackgroundColor3=Th.Sel sp=p if stl then stl.Text="已选择: "..p.Name stl.TextColor3=Th.Ac end end)table.insert(pb,b)y=y+27 end pls.CanvasSize=UDim2.new(0,0,0,y+5)end
+local lt=Instance.new("TextButton")lt.Size=UDim2.new(1,0,0,44)lt.BackgroundColor3=Th.Card lt.TextColor3=Th.Tx lt.Text="📋 显示玩家列表"lt.Font=Enum.Font.GothamBold lt.TextSize=13 lt.AutoButtonColor=false lt.Parent=p Instance.new("UICorner",lt).CornerRadius=UDim.new(0,10)
+local lw=Instance.new("Frame")lw.Size=UDim2.new(1,0,0,0)lw.BackgroundColor3=Th.BgD lw.BorderSizePixel=0 lw.Visible=false lw.Parent=p Instance.new("UICorner",lw).CornerRadius=UDim.new(0,10)
+local ls=Instance.new("ScrollingFrame")ls.Size=UDim2.new(1,0,0,160)ls.BackgroundTransparency=1 ls.BorderSizePixel=0 ls.ScrollBarThickness=4 ls.ScrollBarImageColor3=Th.Ac ls.CanvasSize=UDim2.new(0,0,0,0)ls.Parent=lw pls=ls
+lt.MouseButton1Click:Connect(function()plv=not plv if plv then lt.Text="📋 隐藏玩家列表"lw.Visible=true lw.Size=UDim2.new(1,0,0,164)RPL()else lt.Text="📋 显示玩家列表"lw.Visible=false lw.Size=UDim2.new(1,0,0,0)end end)
+local sr=Instance.new("Frame")sr.Size=UDim2.new(1,0,0,32)sr.BackgroundColor3=Th.Card sr.BorderSizePixel=0 sr.Parent=p Instance.new("UICorner",sr).CornerRadius=UDim.new(0,8)
+stl=Instance.new("TextLabel")stl.Size=UDim2.new(1,-20,1,0)stl.Position=UDim2.new(0,10,0,0)stl.BackgroundTransparency=1 stl.Text="等待选择玩家..."stl.TextColor3=Th.TxD stl.Font=Enum.Font.GothamMedium stl.TextSize=12 stl.TextXAlignment=Enum.TextXAlignment.Center stl.Parent=sr
+local mi=cCo(p,"猴甩飞")cTg(mi,"循环甩飞",false,function(o)TLF(o)end)cBt(mi,"传送甩飞",function()TFP()end)
+cBt(p,"传送",function()TTP()end)
+cTg(p,"防甩飞",false,function(o)TA(o)end)
+P.PlayerAdded:Connect(function()if plv then RPL()end end)
+P.PlayerRemoving:Connect(function()if plv then RPL()end if lf and ltp and not P:FindFirstChild(ltp.Name)then TLF(false)end end)end
+
+do local p=cTb("坐标")local nb=cIn(p,"位置名","输入名称...",nil)
+cBt(p,"保存当前位置",function()local r=lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")if not r then return end print("[猴脚本] 保存坐标:",r.Position,nb and nb.Text or"")end)
+local cb=cIn(p,"输入坐标传送","X,Y,Z",nil)
+cBt(p,"传送到输入坐标",function()local t=(cb and cb.Text)or""local n={}for x in t:gmatch("[-%d%.]+")do table.insert(n,tonumber(x))end if #n>=3 then local r=lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")if r then r.CFrame=CFrame.new(n[1],n[2],n[3])end end end)end
+
+-- ============================================================
+-- 音乐
+-- ============================================================
+do
+    local p = cTb("音乐")
+    local Sound = Instance.new("Sound")
+    Sound.Name = "MonkeyMusicPlayer"
+    Sound.Volume = 0.5
+    Sound.Looped = false
+    Sound.Parent = workspace
+    local CurId = ""
+
+    local idBox = cIn(p, "音乐ID（Roblox 音频ID）", "例如 1837879082", function(v) CurId = v end)
+
+    local statusLbl = Instance.new("TextLabel")
+    statusLbl.Size = UDim2.new(1, 0, 0, 30)
+    statusLbl.BackgroundColor3 = Th.Card
+    statusLbl.BorderSizePixel = 0
+    statusLbl.Text = "状态：未播放"
+    statusLbl.TextColor3 = Th.TxD
+    statusLbl.Font = Enum.Font.GothamMedium
+    statusLbl.TextSize = 12
+    statusLbl.Parent = p
+    Instance.new("UICorner", statusLbl).CornerRadius = UDim.new(0, 8)
+
+    local curSongLbl = Instance.new("TextLabel")
+    curSongLbl.Size = UDim2.new(1, 0, 0, 30)
+    curSongLbl.BackgroundColor3 = Th.Card
+    curSongLbl.BorderSizePixel = 0
+    curSongLbl.Text = "当前：无"
+    curSongLbl.TextColor3 = Th.Ac
+    curSongLbl.Font = Enum.Font.GothamBold
+    curSongLbl.TextSize = 12
+    curSongLbl.Parent = p
+    Instance.new("UICorner", curSongLbl).CornerRadius = UDim.new(0, 8)
+
+    local volume = 0.5
+    cSl(p, "音量", 0, 100, 50, function(v)
+        volume = v / 100
+        Sound.Volume = volume
+    end)
+
+    local loopOn = false
+    cTg(p, "循环播放", false, function(on)
+        loopOn = on
+        Sound.Looped = on
+    end)
+
+    cBt(p, "▶ 播放", function()
+        if CurId == "" or not CurId then
+            statusLbl.Text = "状态：请先输入音乐ID"
+            statusLbl.TextColor3 = Th.Cl
+            return
+        end
+        local id = tostring(CurId):gsub("%s+", "")
+        if not id:match("^%d+$") then
+            statusLbl.Text = "状态：ID 必须是纯数字"
+            statusLbl.TextColor3 = Th.Cl
+            return
+        end
+        Sound:Stop()
+        Sound.SoundId = "rbxassetid://" .. id
+        Sound.Volume = volume
+        Sound.Looped = loopOn
+        local ok = pcall(function() Sound:Play() end)
+        if ok then
+            statusLbl.Text = "状态：正在播放"
+            statusLbl.TextColor3 = Color3.fromRGB(0, 255, 0)
+            curSongLbl.Text = "当前：" .. id
+        else
+            statusLbl.Text = "状态：播放失败（可能ID无效或未授权）"
+            statusLbl.TextColor3 = Th.Cl
+        end
+    end)
+
+    cBt(p, "⏹ 停止", function()
+        pcall(function() Sound:Stop() end)
+        statusLbl.Text = "状态：已停止"
+        statusLbl.TextColor3 = Th.TxD
+        curSongLbl.Text = "当前：无"
+    end)
+
+    cBt(p, "⏸ 暂停", function()
+        if Sound.IsPlaying then
+            Sound:Pause()
+            statusLbl.Text = "状态：已暂停"
+        end
+    end)
+
+    cBt(p, "▶ 继续", function()
+        if not Sound.IsPlaying and Sound.TimePosition > 0 then
+            Sound:Resume()
+            statusLbl.Text = "状态：正在播放"
+            statusLbl.TextColor3 = Color3.fromRGB(0, 255, 0)
+        end
+    end)
+
+    Sound.Ended:Connect(function()
+        statusLbl.Text = "状态：播放结束"
+        statusLbl.TextColor3 = Th.TxD
+    end)
+
+    local tip = Instance.new("Frame")
+    tip.Size = UDim2.new(1, 0, 0, 60)
+    tip.BackgroundColor3 = Th.Card
+    tip.BorderSizePixel = 0
+    tip.Parent = p
+    Instance.new("UICorner", tip).CornerRadius = UDim.new(0, 8)
+    local tlbl = Instance.new("TextLabel")
+    tlbl.Size = UDim2.new(1, -16, 1, -16)
+    tlbl.Position = UDim2.new(0, 8, 0, 8)
+    tlbl.BackgroundTransparency = 1
+    tlbl.Text = "提示：输入 Roblox 官方的音频 ID（纯数字），不是网易云的歌ID。\n如果提示播放失败，说明该音频未授权或不存在。"
+    tlbl.TextColor3 = Th.TxD
+    tlbl.Font = Enum.Font.GothamMedium
+    tlbl.TextSize = 11
+    tlbl.TextWrapped = true
+    tlbl.TextXAlignment = Enum.TextXAlignment.Left
+    tlbl.TextYAlignment = Enum.TextYAlignment.Top
+    tlbl.Parent = tip
+end
+
+-- 设置页
+do local p=cTb("设置")
+local ac2=Instance.new("Frame")ac2.Size=UDim2.new(1,0,0,150)ac2.BackgroundColor3=Th.Card ac2.BorderSizePixel=0 ac2.Parent=p Instance.new("UICorner",ac2).CornerRadius=UDim.new(0,10)
+local at=Instance.new("TextLabel")at.Size=UDim2.new(1,0,0,30)at.BackgroundTransparency=1 at.Text="作者信息"at.TextColor3=Th.Ac at.Font=Enum.Font.GothamBold at.TextSize=13 at.Parent=ac2
+for i,t in ipairs({"猴脚本","作者：小猴","交流群 728795447"})do local l=Instance.new("TextLabel")l.Size=UDim2.new(1,-20,0,24)l.Position=UDim2.new(0,10,0,34+(i-1)*26)l.BackgroundTransparency=1 l.Text=t l.TextColor3=Th.Tx l.Font=Enum.Font.GothamMedium l.TextSize=12 l.Parent=ac2 end
+local cs=Instance.new("TextLabel")cs.Size=UDim2.new(1,0,0,26)cs.BackgroundColor3=Th.Card cs.BorderSizePixel=0 cs.Text=HF and"配置文件可用"or"执行器不支持文件读写"cs.TextColor3=HF and Th.TxD or Th.Cl cs.Font=Enum.Font.GothamMedium cs.TextSize=12 cs.Parent=p Instance.new("UICorner",cs).CornerRadius=UDim.new(0,8)
+local function aa()local c=lp.Character if c then local h=c:FindFirstChildOfClass("Humanoid")if h then h.UseJumpPower=true h.JumpPower=GC.jumpPower h.WalkSpeed=GC.walkSpeed end end pcall(function()workspace.Gravity=GC.gravity end)end
+cBt(p,"保存配置",function()if not HF then cs.Text="❌ 执行器不支持文件读写"cs.TextColor3=Th.Cl return end if SF()then cs.Text="✅ 已保存"cs.TextColor3=Color3.fromRGB(0,255,0)else cs.Text="❌ 保存失败"cs.TextColor3=Th.Cl end end)
+cBt(p,"加载配置",function()if not HF then cs.Text="❌ 执行器不支持文件读写"cs.TextColor3=Th.Cl return end local s=LF()if not s then cs.Text="❌ 未找到配置文件"cs.TextColor3=Th.Cl return end local ka=GC.autoload for k,v in pairs(s)do if DE[k]~=nil and type(v)==type(DE[k])then GC[k]=v end end GC.autoload=ka aa()cs.Text="✅ 已加载"cs.TextColor3=Color3.fromRGB(0,255,0)end)
+cBt(p,"重置配置",function()RST()aa()cs.Text="✅ 已重置"cs.TextColor3=Color3.fromRGB(0,255,0)end)
+cTg(p,"自动加载配置",GC.autoload,function(on)GC.autoload=on if HF then SF()end cs.Text=on and"自动加载已开启"or"自动加载已关闭"cs.TextColor3=Th.Ac end)
+cBt(p,"卸载脚本",function()gui:Destroy()end)end
+
+lp.CharacterAdded:Connect(function(ch)wait(.5)local h=ch:FindFirstChild("Humanoid")if h then h.UseJumpPower=true h.JumpPower=GC.jumpPower h.WalkSpeed=GC.walkSpeed end end)
+hM()print("[猴脚本] 加载完成")
